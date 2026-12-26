@@ -31,9 +31,9 @@ function HeadlineReveal({ text }: { text: string }) {
   )
 }
 
-const transcript = 'Hi! Could you tell me which platform the train leaves from?'
+const transcript = 'Your hearing is scheduled for Monday at 10:00 AM. I’ll share an update after it.'
 
-/** Phone wireframe that "transcribes" one line: a nod to speech-to-text in SignVerse. Illustrative, not a screenshot. */
+/** Phone wireframe where a case update types itself out. Illustrative, not a screenshot. */
 function PhoneWire() {
   const reduce = useReducedMotion()
   const [n, setN] = useState(reduce ? transcript.length : 0)
@@ -71,9 +71,8 @@ function PhoneWire() {
         <div className="mt-3 flex items-center gap-2">
           <span className="h-8 flex-1 rounded-full border border-line-strong" />
           <span className="relative grid size-9 place-items-center rounded-full accent-gradient">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-              <rect x="9" y="3" width="6" height="11" rx="3" />
-              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 12 20 4l-6 16-3-7-7-1Z" />
             </svg>
           </span>
         </div>

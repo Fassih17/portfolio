@@ -2,7 +2,7 @@ import { LazyMotion, MotionConfig, domMax } from 'motion/react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { About, Experience, Skills } from './components/Sections'
-import { Projects, SignVerseCaseStudy } from './components/Projects'
+import { MashviraCaseStudy, Projects } from './components/Projects'
 import { Contact, Footer } from './components/Closing'
 
 export default function App() {
@@ -16,7 +16,7 @@ export default function App() {
           <About />
           <Skills />
           <Projects />
-          <SignVerseCaseStudy />
+          <MashviraCaseStudy />
           <Experience />
           <Contact />
         </main>

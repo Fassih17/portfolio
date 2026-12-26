@@ -22,7 +22,7 @@ export const statusLabel: Record<FeatureStatus, string> = {
 }
 
 export type Asset = {
-  /** Path under /public, e.g. "/assets/signverse/home.webp". null shows a placeholder. */
+  /** Path under /public, e.g. "/assets/mashvira/cover.webp". null hides the slot. */
   src: string | null
   alt: string
   /** Shown inside the placeholder so you know which file to add. */
@@ -52,12 +52,12 @@ export const site = {
   /** Your suggested line was "I build digital experiences across mobile and web." It is kept here if you prefer it. */
   headline: 'I build mobile apps and websites, from first screen to production.',
   intro:
-    'I’m a Software Engineering student at COMSATS University Islamabad. I build Flutter apps with Firebase, and React websites that hold up in production. Right now I’m building SignVerse, an assistive communication app for deaf and non-speaking users.',
+    'I’m a Software Engineering student at COMSATS University Islamabad. I build Flutter apps and React web apps that hold up in production. Most recently I built Mashvira Law House, a legal case management platform for clients, lawyers and admins.',
 
   /** Quick facts under the hero, so a recruiter gets the picture in 10 seconds. */
   now: [
-    { label: 'Interning', value: 'Mobile developer, NESCOM Technologies' },
-    { label: 'Building', value: 'SignVerse, my final-year project' },
+    { label: 'Latest build', value: 'Mashvira Law House, legal case platform' },
+    { label: 'Freelance', value: 'Rapid Speed Hauling website, live' },
     { label: 'Studying', value: 'BS Software Engineering, COMSATS ’27' },
   ],
 
@@ -68,7 +68,7 @@ export const site = {
     whatsappDisplay: '+92 311 5940873',
     linkedin: 'https://www.linkedin.com/in/fassih-shah-4746a3373/',
     /** Add your GitHub profile URL. While null, GitHub links are hidden. */
-    github: null as string | null,
+    github: 'https://github.com/Fassih17' as string | null,
   },
 
   /**
@@ -103,20 +103,20 @@ export const about = {
   paragraphs: [
     'I study Software Engineering at COMSATS University Islamabad. I’m in my 7th semester and expect to graduate in June 2027. Most of my work is in mobile: Flutter and Dart on the front end, Firebase behind it, and native Android when a project needs it.',
     'I also build for the web. As a freelancer for Rapid Speed Hauling, a U.S. auto-transport company, I built the website front end, the Node.js back end and a live support chat, then deployed it on a Linux server with Nginx and SSL. Seeing something run in front of real customers teaches me more than any assignment does.',
-    'I care about interfaces people can actually use. SignVerse, my final-year project, is built for people who are deaf, hard of hearing or non-speaking, and it has taught me that accessibility is a design constraint from the first screen, not a checklist at the end.',
+    'I care about interfaces people can actually use. On Mashvira Law House I designed three portals around one case, so a client, an admin and a lawyer each see only what they need, and every step of a case is visible to the person waiting on it.',
   ],
   focus: [
     { title: 'Mobile apps', body: 'Cross-platform Flutter apps with Firebase auth, Firestore data and clean, responsive UI.' },
     { title: 'Websites & web apps', body: 'React front ends, REST and real-time integrations, and getting them deployed properly.' },
-    { title: 'Interface design', body: 'User flows, layout and visual hierarchy, with accessibility considered from the start.' },
+    { title: 'Interface design', body: 'User flows, layout and visual hierarchy, designed in Figma before I build.' },
   ],
 }
 
 /** No percentages or progress bars, just what I use. */
 export const skills = [
-  { group: 'Mobile', items: ['Flutter', 'Dart', 'Android development', 'Wear OS (in progress)'] },
+  { group: 'Mobile', items: ['Flutter', 'Dart', 'Android development'] },
   { group: 'Web', items: ['React', 'JavaScript', 'HTML & CSS', 'Responsive layouts'] },
-  { group: 'Backend & data', items: ['Firebase', 'Cloud Firestore', 'SQL / MySQL', 'REST APIs', 'Node.js & Express', 'Socket.IO'] },
+  { group: 'Backend & data', items: ['Node.js & Express', 'REST APIs', 'Role-based access', 'SQL / MySQL', 'Socket.IO', 'Firebase'] },
   { group: 'Languages', items: ['Dart', 'Python', 'Java', 'C++', 'SQL'] },
   { group: 'Design', items: ['Figma', 'Wireframing', 'Prototyping', 'UI/UX design', 'User-centred design', 'Visual hierarchy'] },
   { group: 'Tools & practice', items: ['Git & GitHub', 'Debugging', 'Testing', 'Linux servers', 'Nginx & SSL setup'] },
@@ -135,72 +135,87 @@ export type Project = {
   note?: string
 }
 
-export const signverse = {
-  title: 'SignVerse',
-  tagline: 'Two-way communication for deaf, hard-of-hearing and non-speaking people, on phone and watch.',
-  category: 'Final-year project, Flutter and Wear OS',
-  status: 'In development, due 2027',
-  role: 'Sole developer: design, Flutter app, Firebase and Wear OS companion',
-  tech: ['Flutter', 'Dart', 'Firebase', 'Speech-to-text', 'Text-to-speech', 'Wear OS'],
+/** Flagship case study. Everything here is shown in the demo video or the architecture diagram. */
+export const mashvira = {
+  title: 'Mashvira Law House',
+  tagline: 'Legal case management for clients, lawyers and admins, from submitting a case to its final hearing.',
+  category: 'Legal case management platform',
+  status: 'Built 2026',
+  role: 'Sole developer: design, React web app, Express API and Flutter app',
+  tech: ['React', 'Express.js', 'MySQL', 'Flutter', 'FastAPI', 'LangChain'],
+  cover: { src: '/assets/mashvira/demo-poster.webp', alt: 'Mashvira Law House home page: “Your Legal Matter, Our Priority”', hint: '', ratio: '1440 / 562' } as Asset,
+  video: {
+    src: '/assets/mashvira/demo.mp4',
+    poster: '/assets/mashvira/demo-poster.webp',
+    ratio: '1440 / 562',
+    caption: 'One case from start to finish in the running web app, sped up 1.5×.',
+  },
+  /** Start times in seconds within demo.mp4. */
+  chapters: [
+    { label: 'The website', t: 0 },
+    { label: 'Client submits a case', t: 16.4 },
+    { label: 'Tracking and payments', t: 24.03 },
+    { label: 'Admin review', t: 29.4 },
+    { label: 'Lawyer portal', t: 50.03 },
+    { label: 'Paying the fee', t: 53.4 },
+    { label: 'Case goes active', t: 70.17 },
+  ],
   problem:
-    'Everyday conversations, at a pharmacy counter, a classroom or a bus stop, assume both people can speak and hear. Deaf and non-speaking people often fall back on typing into a notes app and handing the phone over, which is slow and one-directional, and there is no quick way to call for help.',
-  users: [
-    'Deaf and hard-of-hearing people who need to follow spoken conversation',
-    'Non-speaking people who need their words spoken aloud',
-    'Hearing people talking with them, who shouldn’t need to install anything',
-    'Urdu and English speakers in Pakistan',
-  ],
+    'People with a legal problem often don’t know which advocate to trust, what it will cost, or what is happening with their case once they hand over their papers. Firms juggle intake, lawyer assignment, hearings and fees across phone calls and paper files.',
   solution:
-    'One app that brings every way of communicating together: speech to text, text to speech, English ↔ Urdu translation, quick phrases and a sign-language avatar, all one tap from a communication hub. An SOS button sits in the middle of the navigation, and a Wear OS companion can raise an alert from the wrist.',
-  /** Update each status honestly as you build. 'done' shows as "Working". */
-  features: [
-    { name: 'Speech-to-text', status: 'done' as FeatureStatus },
-    { name: 'Text-to-speech', status: 'in-progress' as FeatureStatus },
-    { name: 'English ↔ Urdu translation', status: 'in-progress' as FeatureStatus },
-    { name: 'Quick phrases', status: 'in-progress' as FeatureStatus },
-    { name: 'Sign-in and user profiles (Firebase)', status: 'in-progress' as FeatureStatus },
-    { name: 'SOS alerts, phone and watch', status: 'in-progress' as FeatureStatus },
-    { name: 'Wear OS companion and phone link', status: 'in-progress' as FeatureStatus },
-    { name: 'Text-to-sign 3D avatar', status: 'in-progress' as FeatureStatus },
-    { name: 'Urdu sign-language recognition (camera)', status: 'research' as FeatureStatus },
+    'One platform with three portals built around each case. Clients submit and track cases and pay a flat consultation fee online. Admins review each case, set its urgency and assign a verified lawyer. Lawyers schedule hearings, post updates and close cases, and every step notifies the people waiting on it.',
+  portals: [
+    {
+      name: 'Client portal',
+      items: [
+        'Submit a case in three guided steps, with the documents each case type needs',
+        'Track every milestone of a case',
+        'Pay the consultation fee online and keep receipts',
+        'Get notified whenever something changes',
+      ],
+    },
+    {
+      name: 'Admin panel',
+      items: [
+        'Review new cases, set urgency, approve or reject',
+        'Assign a verified lawyer to each case',
+        'Verify lawyers’ Bar Council credentials',
+        'See every payment in one ledger',
+      ],
+    },
+    {
+      name: 'Lawyer dashboard',
+      items: [
+        'See assigned and active cases at a glance',
+        'Schedule hearings and post updates for the client',
+        'Keep case documents and a timeline in one place',
+        'Close a case once the matter is resolved',
+      ],
+    },
   ],
-  /** Design decisions, taken from the screens shown above. */
+  /** The stages a case moves through, as shown in the case timeline. */
+  journey: [
+    { name: 'Submitted', body: 'The client picks a case type, describes the matter and uploads documents.' },
+    { name: 'Approved', body: 'An admin reviews it, sets its urgency and assigns a verified lawyer.' },
+    { name: 'Awaiting payment', body: 'The client pays the flat consultation fee and gets a receipt.' },
+    { name: 'Active', body: 'The lawyer schedules hearings and posts updates the client can follow.' },
+    { name: 'Closed', body: 'The lawyer records the outcome and closes the case.' },
+  ],
   decisions: [
-    { title: 'Every mode one tap away', body: 'The communication hub lists each way to talk, sign, speak, type or translate, as a large card with a plain description, so nobody has to learn a menu first.' },
-    { title: 'SOS always in reach', body: 'A red SOS button sits at the centre of the bottom navigation on every screen, and the same action is the largest control on the watch.' },
-    { title: 'Honest device states', body: 'The smartwatch screen says plainly when no watch is paired and only shows battery and device details once a real connection exists.' },
-    { title: 'Friendly, not clinical', body: 'A soft lavender palette and a small assistant character keep an assistive tool feeling approachable rather than medical.' },
+    { title: 'One sign-in, three roles', body: 'A single sign-in screen with Client, Lawyer and Admin tabs. Each role lands in its own portal and sees only what it needs, enforced by role-based access in the API.' },
+    { title: 'Guided case intake', body: 'Submitting a case is split into three steps, case type, details and documents, then review, and lists the documents each case type needs, so cases arrive complete.' },
+    { title: 'Only verified lawyers', body: 'Lawyers register with their Bar Council credentials, and an admin approves them before they can be assigned to a case.' },
+    { title: 'No surprise fees', body: 'The flat consultation fee is shown up front. Clients pay by JazzCash, easypaisa, bank transfer or card through a sandbox gateway and get a receipt.' },
   ],
-  screens: [
-    { src: '/assets/signverse/hub.webp', alt: 'SignVerse communication hub listing sign recognition, 3D sign avatar and two-way communication', hint: '', ratio: '540 / 876', position: 'top' },
-    { src: '/assets/signverse/speak.webp', alt: 'SignVerse home screen with speech converted to the text “hi how are you”', hint: '', ratio: '540 / 876', position: 'top' },
-    { src: '/assets/signverse/features.webp', alt: 'SignVerse home screen listing all communication modes', hint: '', ratio: '540 / 876', position: 'top' },
-    { src: '/assets/signverse/smartwatch.webp', alt: 'SignVerse smartwatch screen showing pairing status', hint: '', ratio: '540 / 876', position: 'top' },
-  ] as Asset[],
-  watch: { src: '/assets/signverse/watch-screen.webp', alt: 'SignVerse Wear OS companion running on a smartwatch: phone paired status and a large SOS button', hint: '', ratio: '1 / 1' } as Asset,
-  watchText:
-    'The Wear OS companion runs on a real watch. It shows the phone connection status and puts a large SOS button on the wrist that alerts the paired phone. Linking it fully to the phone app is in progress.',
   next: [
-    'Finish the phone-to-watch link so SOS alerts reach the phone end to end',
-    'Train and evaluate an Urdu sign-language recognition model',
-    'Test the conversation flow with deaf and non-speaking users',
+    'Connect a live payment gateway in place of the sandbox',
+    'Choose and connect the language model behind the legal chatbot',
+    'Build phase 2: learning and internship features',
   ],
   links: [] as { label: string; href: string }[],
 }
 
 export const projects: Project[] = [
-  {
-    slug: 'mashvira',
-    title: 'Mashvira Law House',
-    category: 'Legal platform, internship',
-    role: 'Sole developer, NESCOM Technologies internship',
-    status: 'Built 2026',
-    summary:
-      'A legal practice platform for a law firm: a client portal, lawyer dashboard and admin panel on one Express API with role-based access. It manages cases, hearings and assignments, analyses uploaded documents, flags urgent cases, records document hashes on a blockchain, with a RAG chatbot for legal questions. A Flutter mobile app sits alongside it.',
-    tech: ['React', 'Express.js', 'MySQL', 'FastAPI', 'spaCy', 'scikit-learn', 'LangChain', 'ethers.js', 'Solidity', 'Flutter'],
-    cover: { src: null, alt: 'Mashvira Law House screens', hint: '/assets/mashvira/cover.webp — 2:1, e.g. web dashboard + app screens', ratio: '2 / 1' },
-    links: [],
-  },
   {
     slug: 'hauling-chat',
     title: 'Rapid Speed Hauling',
@@ -323,22 +338,4 @@ export const education = {
   degree: 'BS Software Engineering',
   school: 'COMSATS University Islamabad',
   detail: '7th semester, expected to graduate June 2027',
-}
-
-export const design = {
-  intro:
-    'I design in Figma before I build: who is using it and what they need to get done, then the flow, then wireframes and prototypes, then the screens.',
-  process: [
-    { title: 'Understand', body: 'Who uses it, in what situation, and what they are trying to finish.' },
-    { title: 'Map the flow', body: 'Sketch the steps end to end before any screen gets detail.' },
-    { title: 'Wireframe & prototype', body: 'Figma wireframes to settle hierarchy, then a clickable prototype to test the flow.' },
-    { title: 'Build & refine', body: 'Implement responsively, then adjust from real use.' },
-  ],
-  /** Replace with your own design work: flows, wireframes, final UI. */
-  gallery: [
-    { src: '/assets/signverse/sign-in.webp', alt: 'SignVerse sign-in screen, designed in Figma and built in Flutter', hint: '', ratio: '4 / 3', fit: 'contain' },
-    { src: null, alt: 'SignVerse user flow (Figma)', hint: '/assets/design/signverse-flow.webp', ratio: '4 / 3' },
-    { src: null, alt: 'Wireframes (Figma)', hint: '/assets/design/wireframes.webp', ratio: '4 / 3' },
-    { src: null, alt: 'Interface detail', hint: '/assets/design/ui-detail.webp', ratio: '4 / 3' },
-  ] as Asset[],
 }

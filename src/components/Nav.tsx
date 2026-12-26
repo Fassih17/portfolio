@@ -26,12 +26,12 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
-const ids = nav.map((n) => n.id).concat('signverse')
+const ids = nav.map((n) => n.id).concat('mashvira')
 
 export function Nav() {
   const rawActive = useActiveSection(ids)
-  // The SignVerse case study is part of Projects
-  const active = rawActive === 'signverse' ? 'projects' : rawActive
+  // The Mashvira case study is part of Projects
+  const active = rawActive === 'mashvira' ? 'projects' : rawActive
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const menuBtn = useRef<HTMLButtonElement>(null)

@@ -22,7 +22,8 @@ npm run preview   # serves the production build locally
 | Headline, intro, availability badge | `site.headline`, `site.intro`, `site.availability` |
 | GitHub link (hidden until set) | `site.contact.github` |
 | CV download | `site.cv` (see below) |
-| SignVerse feature statuses | `signverse.features[].status`: `done`, `in-progress`, `planned` or `research` |
+| Mashvira case study, video chapters | `mashvira` (chapter times are in seconds) |
+| Mashvira architecture diagram | `mashviraArchitecture` |
 | Project cards | `projects`, plus `moreProjects` for extra work (empty means hidden) |
 | Experience timeline | `experience` |
 
@@ -42,9 +43,13 @@ Every image slot is an `Asset` with `src: null`. The placeholder shows the expec
 3. Set `src` to that path, e.g. `src: '/assets/signverse/conversation.webp'`.
 4. Write a real `alt` describing what the image shows.
 
-Before launch, set `site.showPlaceholderHints: false` so the file paths stop showing in any placeholders that are left.
+Image slots with `src: null` are hidden on the live site. Set `site.showPlaceholderHints: true` to see labelled boxes for them instead (they always show in `npm run dev`).
 
-Phone screenshots use a 9:19.5 ratio, the watch is square, and the cards are 4:3. Change `ratio` if your images differ, since it reserves space and prevents layout shift.
+Change `ratio` if your images differ, since it reserves space and prevents layout shift.
+
+### Replacing the demo video
+
+Put an H.264 `.mp4` at `public/assets/mashvira/demo.mp4` and a still at `demo-poster.webp`, then update `mashvira.video.ratio` and the chapter times in `site.ts`. Keep it short (60–90 s) and under ~10 MB; the video only loads when someone scrolls to it.
 
 ## Deploying
 
@@ -82,8 +87,8 @@ src/
     Nav.tsx          sticky nav, active-section indicator, mobile menu
     Hero.tsx         headline reveal and code/phone composition
     Sections.tsx     About, Skills, Experience + Education
-    Projects.tsx     project cards and SignVerse case study
-    Closing.tsx      UI/UX, Contact, Footer
+    Projects.tsx     project cards and Mashvira case study (video, architecture)
+    Closing.tsx      Contact, Footer
     shared.tsx       CV button, social links, copy-email
     ui.tsx           Section shell, Reveal, Media placeholder
   index.css          design tokens (colours, fonts) and base styles
