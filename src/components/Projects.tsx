@@ -90,7 +90,7 @@ export function Projects() {
           <div className="relative p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-sm text-muted">{mashvira.category}</p>
-              <Status tone="ok">{mashvira.status}</Status>
+              <Status tone="blue">{mashvira.status}</Status>
             </div>
             <h3 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{mashvira.title}</h3>
             <p className="mt-3 max-w-[48ch] text-lg text-text/80">{mashvira.tagline}</p>
@@ -264,7 +264,7 @@ function ArchitectureDiagram() {
           rel="noopener noreferrer"
           className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-sm font-medium text-text/90 transition-colors hover:border-blue/60 hover:text-text"
         >
-          Full diagram
+          Full target design
           <ArrowUpRight />
         </a>
       </div>
@@ -301,7 +301,7 @@ function ArchitectureDiagram() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-[0.8rem] text-muted">Dashed boxes are planned and not built yet.</p>
+        <p className="mt-4 text-[0.8rem] text-muted">Dashed boxes are planned and not built yet. The full diagram shows the complete target design.</p>
       </div>
     </figure>
   )
@@ -459,4 +459,4 @@ export function MashviraCaseStudy() {
   )
 }
 
-const mashviraStack = 'React, Express.js, MySQL, FastAPI, spaCy, scikit-learn, LangChain, ethers.js, Solidity, Flutter'
+const mashviraStack = 'Built: React, Express.js, MySQL. Planned: FastAPI, spaCy, scikit-learn, LangChain, Solidity'

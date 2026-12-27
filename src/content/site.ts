@@ -52,11 +52,11 @@ export const site = {
   /** Your suggested line was "I build digital experiences across mobile and web." It is kept here if you prefer it. */
   headline: 'I build mobile apps and websites, from first screen to production.',
   intro:
-    'I’m a Software Engineering student at COMSATS University Islamabad. I build Flutter apps and React web apps that hold up in production. Most recently I built Mashvira Law House, a legal case management platform for clients, lawyers and admins.',
+    'I’m a Software Engineering student at COMSATS University Islamabad. I build Flutter apps and React web apps that hold up in production. Right now I’m building Mashvira Law House, my final-year project: a legal case management platform for clients, lawyers and admins.',
 
   /** Quick facts under the hero, so a recruiter gets the picture in 10 seconds. */
   now: [
-    { label: 'Latest build', value: 'Mashvira Law House, legal case platform' },
+    { label: 'Final-year project', value: 'Mashvira Law House, legal case platform' },
     { label: 'Freelance', value: 'Rapid Speed Hauling website, live' },
     { label: 'Studying', value: 'BS Software Engineering, COMSATS ’27' },
   ],
@@ -140,9 +140,9 @@ export const mashvira = {
   title: 'Mashvira Law House',
   tagline: 'Legal case management for clients, lawyers and admins, from submitting a case to its final hearing.',
   category: 'Legal case management platform',
-  status: 'Built 2026',
-  role: 'Sole developer: design, React web app, Express API and Flutter app',
-  tech: ['React', 'Express.js', 'MySQL', 'Flutter', 'FastAPI', 'LangChain'],
+  status: 'In progress, final-year project',
+  role: 'Sole developer: design, React portals, Express API and MySQL database',
+  tech: ['React', 'Express.js', 'MySQL'],
   cover: { src: '/assets/mashvira/demo-poster.webp', alt: 'Mashvira Law House home page: “Your Legal Matter, Our Priority”', hint: '', ratio: '1440 / 562' } as Asset,
   video: {
     src: '/assets/mashvira/demo.mp4',
@@ -208,8 +208,9 @@ export const mashvira = {
     { title: 'No surprise fees', body: 'The flat consultation fee is shown up front. Clients pay by JazzCash, easypaisa, bank transfer or card through a sandbox gateway and get a receipt.' },
   ],
   next: [
+    'Build the AI services: document analysis, urgency detection and the legal chatbot',
+    'Add blockchain verification of case documents',
     'Connect a live payment gateway in place of the sandbox',
-    'Choose and connect the language model behind the legal chatbot',
     'Build phase 2: learning and internship features',
   ],
   links: [] as { label: string; href: string }[],
@@ -233,7 +234,7 @@ export const projects: Project[] = [
 /** Architecture diagram for Mashvira Law House, redrawn from your system diagram. Edit labels here. */
 export const mashviraArchitecture = {
   title: 'Mashvira Law House architecture',
-  intro: 'A React web app talks to one Express API, which routes each request to the right service by role.',
+  intro: 'A React web app talks to one Express API, which routes each request to the right service by role. The web app, API and database are built; the AI and blockchain services are designed and planned next.',
   fullDiagram: '/assets/mashvira/architecture.webp',
   layers: [
     {
@@ -257,10 +258,10 @@ export const mashviraArchitecture = {
         { name: 'Authentication', detail: 'Login and roles' },
         { name: 'Cases, hearings and notifications' },
         { name: 'Assignment, verification and reports' },
-        { name: 'Document analysis', detail: 'FastAPI, Tesseract, spaCy' },
-        { name: 'Urgency detection', detail: 'scikit-learn' },
-        { name: 'Blockchain integrity', detail: 'ethers.js' },
-        { name: 'RAG legal chatbot', detail: 'LangChain' },
+        { name: 'Document analysis', detail: 'FastAPI, Tesseract, spaCy', planned: true },
+        { name: 'Urgency detection', detail: 'scikit-learn', planned: true },
+        { name: 'Blockchain integrity', detail: 'ethers.js', planned: true },
+        { name: 'RAG legal chatbot', detail: 'LangChain', planned: true },
         { name: 'Learning and internship', detail: 'Phase 2', planned: true },
       ],
     },
@@ -270,17 +271,18 @@ export const mashviraArchitecture = {
       nodes: [
         { name: 'MySQL', detail: 'Users, roles, cases, assignments' },
         { name: 'Document storage', detail: 'Uploaded files' },
-        { name: 'FAISS or ChromaDB', detail: 'Vector search for the chatbot' },
-        { name: 'Solidity smart contract', detail: 'Hardhat' },
-        { name: 'Google Sign-In', detail: 'OAuth' },
+        { name: 'FAISS or ChromaDB', detail: 'Vector search for the chatbot', planned: true },
+        { name: 'Solidity smart contract', detail: 'Hardhat', planned: true },
+        { name: 'Google Sign-In', detail: 'OAuth', planned: true },
         { name: 'LLM', detail: 'To be decided', planned: true },
       ],
     },
   ] as { name: string; tone: 'blue' | 'neutral' | 'violet' | 'cyan'; nodes: { name: string; detail?: string; planned?: boolean }[] }[],
   flows: [
-    'Uploaded documents are read by the analysis service; the extracted text feeds urgency detection, which flags urgent cases in MySQL.',
-    'Case records are hashed and stored on a Solidity smart contract through ethers.js, so documents can be verified later.',
-    'The legal chatbot retrieves relevant passages from a vector store and passes them to a language model to generate answers.',
+    'Built: each portal calls the Express API, which checks the user’s role and reads or writes cases, assignments, hearings and payments in MySQL.',
+    'Planned: uploaded documents will be read by the analysis service, and the extracted text will feed urgency detection to flag urgent cases.',
+    'Planned: case records will be hashed and stored on a Solidity smart contract, so documents can be verified later.',
+    'Planned: the legal chatbot will retrieve relevant passages from a vector store and pass them to a language model.',
   ],
 }
 
@@ -295,19 +297,9 @@ export const experience: {
   points: string[]
 }[] = [
   {
-    role: 'Android / Mobile App Development Intern',
-    org: 'NESCOM Technologies',
-    dates: 'Jul 2026 – Dec 2026',
-    points: [
-      'Developed the Mashvira Law House mobile app in Flutter and Dart as its sole developer.',
-      'Implemented the app’s functionality and user-facing screens.',
-      'Tested and debugged the app to improve its usability.',
-    ],
-  },
-  {
     role: 'Freelance Web Developer',
     org: 'Rapid Speed Hauling',
-    dates: '', // TODO: add dates, e.g. "2026"
+    dates: 'Oct 2026 – Dec 2026',
     link: { label: 'rapidspeedhauling.com', href: 'https://rapidspeedhauling.com/' },
     points: [
       'Built the company’s website in React, including a multi-step quote form.',
@@ -316,21 +308,25 @@ export const experience: {
     ],
   },
   {
-    role: 'Marketing Intern',
-    org: 'HR Consultants',
-    dates: 'Jun 2025 – Aug 2025',
+    role: 'Android Developer Intern',
+    org: 'National Development Complex (NESCOM)',
+    dates: 'Jul 2026 – Sep 2026',
     points: [
-      'Supported marketing activities and day-to-day coordination.',
-      'Worked with the team and built communication and organisational skills.',
+      'Developed the Flutter and Dart mobile app for Mashvira Law House, the mobile companion to the web platform I’m building as my final-year project.',
+      'Implemented the app’s screens and features, and tested and debugged it to improve usability.',
     ],
   },
   {
     role: 'General Manager',
     org: 'COMSATS Heritage Society',
-    dates: '', // TODO: add tenure, e.g. "2025 – 2026"
-    points: [
-      'Helped organise university events and coordinate the society’s activities.',
-    ],
+    dates: '2026 – 2027',
+    points: ['Organise university events and coordinate the society’s activities.'],
+  },
+  {
+    role: 'Marketing Intern',
+    org: 'HR Consultants',
+    dates: 'Jun 2025 – Aug 2025',
+    points: ['Supported marketing activities and day-to-day team coordination.'],
   },
 ]
 

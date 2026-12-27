@@ -61,7 +61,7 @@ export function Skills() {
 
 export function Experience() {
   return (
-    <Section id="experience" title="Experience" lead="Internships, freelance work, leadership and education.">
+    <Section id="experience" title="Experience" lead="Freelance work, internships and leadership.">
       <ol className="relative space-y-12 border-l border-line pl-8">
         {experience.map((e, i) => (
           <li key={e.org} className="relative">
