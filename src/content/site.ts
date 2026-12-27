@@ -46,7 +46,7 @@ export const site = {
   /** Availability badge. You control it; it never claims to be live. */
   availability: {
     show: true,
-    text: 'Open to junior roles and freelance work',
+    text: 'Available part-time for junior roles and freelance work',
   },
 
   /** Your suggested line was "I build digital experiences across mobile and web." It is kept here if you prefer it. */
@@ -224,8 +224,8 @@ export const projects: Project[] = [
     role: 'Front end, back end and real-time chat',
     status: 'Deployed to production',
     summary:
-      'The website for Rapid Speed Hauling, a U.S. auto-transport company, with a multi-step quote form and a live support chat. I built the React front end, the Node.js and Express back end, and the chat with Socket.IO and MySQL, then deployed it on a Linux server behind Nginx with SSL.',
-    tech: ['React', 'Node.js', 'Express', 'Socket.IO', 'MySQL', 'Nginx', 'SSL'],
+      'The website for Rapid Speed Hauling, a U.S. auto-transport company, with a multi-step quote form and a live support chat. I built the React and TypeScript front end, the Node.js and Express back end, the chat with Socket.IO and MySQL, and an admin-only panel where the client reads customer messages, then deployed it on a Linux server behind Nginx with SSL.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Socket.IO', 'MySQL', 'Nginx', 'SSL'],
     cover: { src: '/assets/hauling/chat.webp', alt: 'Rapid Speed Hauling home page with the live support chat open beside the quote form', hint: '', ratio: '2 / 1', position: 'center' },
     links: [{ label: 'Visit live site', href: 'https://rapidspeedhauling.com/' }],
   },
@@ -302,8 +302,9 @@ export const experience: {
     dates: 'Oct 2026 – Dec 2026',
     link: { label: 'rapidspeedhauling.com', href: 'https://rapidspeedhauling.com/' },
     points: [
-      'Built the company’s website in React, including a multi-step quote form.',
+      'Built the company’s 8-page website in React and TypeScript, including a 3-step quote form.',
       'Developed the Node.js and Express back end and a real-time support chat with Socket.IO and MySQL.',
+      'Built an admin-only panel where the client signs in to read customer chat messages.',
       'Deployed it to production on a Linux server with Nginx and SSL.',
     ],
   },
